@@ -159,7 +159,7 @@ pub fn routes(
 ) -> axum::Router<crate::handlers::AppState> {
     router
         .route("/v1/health", get(crate::handlers::health))
-        // ── Admin UI (RFW) ─────────────────────────────────────────────────
+        // ── Admin UI (SDUI) ─────────────────────────────────────────────────
         .route("/v1/admin/ui/{*page}", get(crate::admin_ui::get_admin_ui))
         // ── Sentin8:Policy admin API (shared implementation,
         // handlers generic over this AppState).

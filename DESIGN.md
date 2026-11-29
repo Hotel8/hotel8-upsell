@@ -5,7 +5,7 @@
 **Owned by Upsell:** database `hotel8`, schema `upsell` - 5 tables
 (`upsell.eligibility_rules`, `upsell.offers`, `upsell.upsell_transactions`,
 + producer tables `upsell.outbox` / `upsell.audit_journal`); event family
-`upsell`; the offer-generation direct consumer; RFW admin pages.
+`upsell`; the offer-generation direct consumer; SDUI admin pages.
 
 **NOT owned:** guest identity/tier truth (Sentin8:Auth + PMS profile),
 room inventory (hotel8:pms), money movement (Bill8:Payments via the

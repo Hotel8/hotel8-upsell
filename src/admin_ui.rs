@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Hotel8:Upsell
 // SPDX-License-Identifier: Apache-2.0
 
-//! Hotel8:Upsell Admin UI handlers - RFW definitions.
+//! Hotel8:Upsell Admin UI handlers - SDUI definitions.
 //! Served from `GET /v1/admin/ui/{page}`, rendered by Sentin8:Dash at runtime.
 
 use crate::handlers::AppState;
@@ -12,15 +12,15 @@ use axum::{
     http::HeaderMap,
     Json,
 };
-use sentin8::rfw::page::*;
-use sentin8::rfw::response::AdminUiResponse;
-use sentin8::rfw::widget::*;
+use sentin8::sdui::page::*;
+use sentin8::sdui::response::AdminUiResponse;
+use sentin8::sdui::widget::*;
 #[utoipa::path(
     get,
     path = "/v1/admin/ui/{page}",
     responses(
-        (status = 200, description = "SDK AdminUiResponse envelope - `{ \"ok\": true, \"page\": { AdminPage } }` where `AdminPage` is the RFW page definition (title + widgets[]; widgets are the tagged RemoteWidget union: card/text/data_table). Also served for the shared Shield Policy Studio pages matching `sentin8::rfw::policy_page`.",
-        body = sentin8::rfw::AdminUiResponse),
+        (status = 200, description = "SDK AdminUiResponse envelope - `{ \"ok\": true, \"page\": { AdminPage } }` where `AdminPage` is the SDUI page definition (title + widgets[]; widgets are the tagged SduiWidget union: card/text/data_table). Also served for the shared Shield Policy Studio pages matching `sentin8::sdui::policy_page`.",
+        body = sentin8::sdui::AdminUiResponse),
         (status = 401, description = "Not authenticated"),
         (status = 403, description = "Forbidden"),
         (status = 404, description = "Unknown admin UI page"),
@@ -61,8 +61,8 @@ pub async fn get_admin_ui(
             .build(),
         // ── Policy Studio - shared page
         // constructors; the guard guarantees `Some` (§3.7 dispatch).
-        p if sentin8::rfw::policy_page("hotel8:upsell", p).is_some() => {
-            sentin8::rfw::policy_page("hotel8:upsell", p)
+        p if sentin8::sdui::policy_page("hotel8:upsell", p).is_some() => {
+            sentin8::sdui::policy_page("hotel8:upsell", p)
                 .expect("policy_page checked in guard")
                 .build()
         }
@@ -97,8 +97,8 @@ fn cols(key: &str, label: &str) -> WidgetDataTableColumn {
     }
 }
 #[allow(dead_code)]
-fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
-    RemoteWidget::DataTable(WidgetDataTable {
+fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> SduiWidget {
+    SduiWidget::DataTable(WidgetDataTable {
         columns,
         data_endpoint: endpoint.into(),
         sortable: true,
@@ -109,11 +109,11 @@ fn table(columns: Vec<WidgetDataTableColumn>, endpoint: &str) -> RemoteWidget {
         row_actions: vec![],
     })
 }
-fn card(title: &str, body: &str) -> RemoteWidget {
-    RemoteWidget::Card(WidgetCard {
+fn card(title: &str, body: &str) -> SduiWidget {
+    SduiWidget::Card(WidgetCard {
         title: Some(title.into()),
         subtitle: None,
-        children: vec![RemoteWidget::Text(WidgetText {
+        children: vec![SduiWidget::Text(WidgetText {
             text: body.into(),
             text_type: WidgetTextType::Body,
             align: TextAlign::Left,
