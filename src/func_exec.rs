@@ -25,6 +25,9 @@ pub async fn run_pricing_module(
         hook: "on_quote".to_string(),
         context: context.clone(),
         callback_config: None,
+        // Pricing is a pure function of the quoted inputs (the request carries
+        // no id), so a replay recomputes to the same answer - no cache key.
+        idempotency_key: None,
     };
     match client.execute("upsell-pricing", &req).await {
         Ok(v) => {
