@@ -13,6 +13,19 @@
 //! CERTIFICATE in the TLS handshake (CERTFREE-4V - no M2M token
 //! exists; the transport is built at boot and stored in the config).
 
+/// The header a service caller uses to name the tenant it is acting for.
+///
+/// The platform tenancy contract: `x-sentin8-env-id` is replaced by the TLS
+/// context middleware from the Host mapping (the platform-plane host maps to
+/// the SYSTEM env), so a caller on a tenant's behalf must name the tenant
+/// explicitly on this header.
+pub(crate) const TARGET_ENV_HEADER: &str = "x-sentin8-target-env-id";
+
+/// Pin the tenant onto an outbound payments request.
+fn with_tenant(builder: reqwest::RequestBuilder, env_id: uuid::Uuid) -> reqwest::RequestBuilder {
+    builder.header(TARGET_ENV_HEADER, env_id.to_string())
+}
+
 /// POST a charge to Bill8:Payments for an accepted upsell.
 ///
 /// `client` is the boot-built `upsell-payments` certificate transport.
@@ -22,21 +35,24 @@
 pub async fn process_upgrade(
     client: &reqwest::Client,
     payments_url: &str,
+    env_id: uuid::Uuid,
     transaction_id: uuid::Uuid,
     payment_method_token: &str,
     amount: f64,
     currency: &str,
 ) -> Result<uuid::Uuid, String> {
     // Single-use token → payment_method_id (bill8 PAY-10), then charge.
-    let consume = client
-        .post(format!(
+    let consume = with_tenant(
+        client.post(format!(
             "{}/v1/tokens/{}/consume",
             payments_url.trim_end_matches('/'),
             payment_method_token
-        ))
-        .send()
-        .await
-        .map_err(|e| format!("Token consume HTTP: {e}"))?;
+        )),
+        env_id,
+    )
+    .send()
+    .await
+    .map_err(|e| format!("Token consume HTTP: {e}"))?;
     if !consume.status().is_success() {
         return Err(format!("Token consume status {}", consume.status()));
     }
@@ -55,12 +71,15 @@ pub async fn process_upgrade(
         "currency": currency,
         "idempotency_key": format!("hotel8:upsell:{transaction_id}"),
     });
-    let resp = client
-        .post(format!("{}/v1/charges", payments_url.trim_end_matches('/')))
-        .json(&body)
-        .send()
-        .await
-        .map_err(|e| format!("Payments HTTP: {e}"))?;
+    let resp = with_tenant(
+        client
+            .post(format!("{}/v1/charges", payments_url.trim_end_matches('/')))
+            .json(&body),
+        env_id,
+    )
+    .send()
+    .await
+    .map_err(|e| format!("Payments HTTP: {e}"))?;
     if !resp.status().is_success() {
         return Err(format!("Payments status {}", resp.status()));
     }

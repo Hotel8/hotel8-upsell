@@ -1028,6 +1028,7 @@ pub async fn cron_daily_generation(
     let upcoming = if let Some(pid) = property_id {
         state
             .pms_client
+            .for_tenant(env_id)
             .search_reservations(pid, &[("limit", "500")])
             .await
             .map_err(|e| (StatusCode::BAD_GATEWAY, format!("PMS search failed: {e}")))?
@@ -1147,6 +1148,7 @@ pub async fn fetch_hotel8_pms_data(
         Some(
             state
                 .pms_client
+                .for_tenant(env_id)
                 .get_reservation(
                     property_id.ok_or_else(|| {
                         (StatusCode::BAD_REQUEST, "property_id required".to_string())
@@ -1165,6 +1167,7 @@ pub async fn fetch_hotel8_pms_data(
         let end = today + chrono::Duration::days(30);
         let inv = state
             .pms_client
+            .for_tenant(env_id)
             .get_inventory(pid, &today.to_string(), &end.to_string())
             .await
             .map_err(|e| {
@@ -1193,6 +1196,7 @@ pub async fn fetch_hotel8_pms_data(
         if let (Some(pid), Some(gid)) = (pid, gid) {
             state
                 .pms_client
+                .for_tenant(env_id)
                 .get_profile(pid, gid)
                 .await
                 .map(Some)
@@ -1380,6 +1384,7 @@ pub async fn process_upgrade_payment(
     let payment_id = crate::payments_exec::process_upgrade(
         payments_http,
         &state.config.bill8_payments_url,
+        env_id,
         transaction_id,
         &payment_method_token,
         amount,

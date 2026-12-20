@@ -2005,7 +2005,7 @@ dependencies = [
 [[package]]
 name = "hotel8"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-distrib-client",
  "hotel8-distrib-contracts",
@@ -2024,7 +2024,7 @@ dependencies = [
 [[package]]
 name = "hotel8-distrib-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-distrib-contracts",
  "reqwest 0.12.28",
@@ -2039,7 +2039,7 @@ dependencies = [
 [[package]]
 name = "hotel8-distrib-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -2052,7 +2052,7 @@ dependencies = [
 [[package]]
 name = "hotel8-loyalty-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-loyalty-contracts",
  "reqwest 0.12.28",
@@ -2067,7 +2067,7 @@ dependencies = [
 [[package]]
 name = "hotel8-loyalty-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -2080,7 +2080,7 @@ dependencies = [
 [[package]]
 name = "hotel8-meta-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-meta-contracts",
  "reqwest 0.12.28",
@@ -2095,7 +2095,7 @@ dependencies = [
 [[package]]
 name = "hotel8-meta-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -2108,7 +2108,7 @@ dependencies = [
 [[package]]
 name = "hotel8-pms-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-pms-contracts",
  "reqwest 0.12.28",
@@ -2123,7 +2123,7 @@ dependencies = [
 [[package]]
 name = "hotel8-pms-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -2136,7 +2136,7 @@ dependencies = [
 [[package]]
 name = "hotel8-pos-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-pos-contracts",
  "reqwest 0.12.28",
@@ -2151,7 +2151,7 @@ dependencies = [
 [[package]]
 name = "hotel8-pos-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
@@ -2194,7 +2194,7 @@ dependencies = [
 [[package]]
 name = "hotel8-upsell-client"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "hotel8-upsell-contracts",
  "reqwest 0.12.28",
@@ -2209,7 +2209,7 @@ dependencies = [
 [[package]]
 name = "hotel8-upsell-contracts"
 version = "1.0.0"
-source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.2#4498a79aaa013c83f0de3f87c316124fb8174c97"
+source = "git+https://github.com/Hotel8/hotel8-sdk?tag=hotel8-v1.0.3#9f2e2b3099d6779a0acaa9b7dea80d01588fea0c"
 dependencies = [
  "chrono",
  "rust_decimal",
