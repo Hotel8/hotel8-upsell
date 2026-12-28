@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Hotel8:Upsell
 // SPDX-License-Identifier: Apache-2.0
 
-//! Sentin8:Policy wiring tests for Hotel8:Upsell (Phase 28, POLICY-7).
+//! Sentin8:Policy wiring tests for Hotel8:Upsell (Phase 28).
 //!
 //! Per sentin8/design/sentin8-policy-technical-design.md §6 (Definition of
 //! Done 4.2(g)) - proves the ledger wiring with the REAL seeded scope-mirror
